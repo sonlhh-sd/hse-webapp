@@ -1,0 +1,7 @@
+.box{padding:14px 16px;font-size:13px}
+.box dl{margin:8px 0 0}
+.box dl>div{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:10px;align-items:center;padding:3px 0}
+.box dd{margin:0;display:flex;align-items:center;gap:7px;font-weight:600}
+.box i{flex:0 1 auto;height:12px;background:#2F7FC8;border-radius:0 4px 4px 0}
+.box span{flex:none;white-space:nowrap}
+@media(max-width:560px){.box dl>div{grid-template-columns:minmax(0,120px) 1fr}}

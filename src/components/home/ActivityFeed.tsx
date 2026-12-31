@@ -37,6 +37,7 @@ const PAGE_OF_TABLE: Record<string, string> = {
   tnsc_su_kien: "tai-nan-su-co",
   tnsc_gio_cong: "tai-nan-su-co",
   thiet_bi: "quan-ly-thiet-bi",
+  kiem_tra: "kiem-tra-cac-cap",
   tap_the_xuat_sac: "tap-the-xuat-sac",
   phieu_requests: "cap-phat-bhld",
   cap_phat_tien_trinh: "cap-phat-bhld",

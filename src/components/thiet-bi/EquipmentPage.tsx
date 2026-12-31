@@ -11,6 +11,7 @@ import { errorMessage, ROW_GONE, supabase, unwrap } from "@/lib/supabase";
 import { fetchUnits, type UnitRow } from "@/lib/units";
 import { useLoad } from "@/lib/use-load";
 import { useAuth } from "../AuthProvider";
+import { Bars } from "../Bars";
 import table from "../dataTable.module.css";
 import { DeleteModal } from "../DeleteModal";
 import { LoadState } from "../LoadState";
@@ -285,20 +286,6 @@ function Content({ kind, data, setRows, reload }: ContentProps) {
         </DeleteModal>
       )}
     </>
-  );
-}
-
-function Bars({ title, items }: { title: string; items: Array<[string, number]> }) {
-  const max = Math.max(1, ...items.map(([, n]) => n));
-  return (
-    <div className="card">
-      <b>{title}</b>
-      <dl className={styles.bars}>
-        {items.map(([name, n]) => (
-          <div key={name}><dt>{name}</dt><dd><i style={{ width: `${(n / max) * 100}%` }} /> {n}</dd></div>
-        ))}
-      </dl>
-    </div>
   );
 }
 

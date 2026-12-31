@@ -36,7 +36,7 @@ export function MissingInspections({ user }: { user: Profile }) {
       {missing.map((m) => (
         <div key={m.unit}><b>{m.unit}</b>: {m.months.join(", ")}</div>
       ))}
-      <a href="/kiem-tra-cac-cap.html">Mở trang Kiểm tra các cấp →</a>
+      <a href="/kiem-tra-cac-cap">Mở trang Kiểm tra các cấp →</a>
     </div>
   );
 }
