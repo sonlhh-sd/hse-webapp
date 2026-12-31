@@ -435,7 +435,7 @@
       var incs = r.tnldIds.map(function (id) {
         var x = incById(id);
         return x ? '<div class="inc">' + esc(x.ten || "Tai nạn lao động") + (x.thoiGian ? ' · ' + fmtIncDate(x.thoiGian) : '') + '</div>'
-                 : '<div class="inc muted">Vụ việc đã bị xoá khỏi module Tai nạn - Sự cố</div>';
+                 : '<div class="inc muted">' + (_user ? 'Vụ việc đã bị xoá khỏi module Tai nạn - Sự cố' : 'Đăng nhập để xem vụ tai nạn liên quan') + '</div>';
       }).join("");
       h += '<div class="ttxs-tn">' +
         '<div class="q">' + ic("alert", 14) + ' Quý ' + qlabel(r.nam, r.quy) +

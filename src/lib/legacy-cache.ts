@@ -9,6 +9,15 @@ import type { Profile } from "./profile";
 const K_USERS = "hse_users";
 const K_SESSION = "hse_session";
 
+/**
+ * Thông tin cá nhân các trang cũ lưu lại trong máy. Xoá khi không còn đăng nhập để
+ * người dùng chung máy không đọc được; trang cũ luôn tải lại đủ từ máy chủ khi mở.
+ */
+const PERSONAL_KEYS = [
+  "hse_tnsc_su_kien", "hl_nhansu", "nhanvien", "tonkho-lichsu",
+  "bhld_nhanvien", "bhld_phieu_requests", "bhld_pending_changes", "bhld_notifications", "bhld_lich_su_nhap_xuat",
+];
+
 function read<T>(key: string, fallback: T): T {
   try {
     const v = localStorage.getItem(key);
@@ -28,7 +37,7 @@ export function writeCache(key: string, value: unknown): void {
 
 export function setLegacyUser(profile: Profile | null): void {
   if (!profile) {
-    localStorage.removeItem(K_SESSION);
+    for (const key of [K_SESSION, ...PERSONAL_KEYS]) localStorage.removeItem(key);
     return;
   }
   const name = profile.username.trim().toLowerCase();

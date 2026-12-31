@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
+  <script src="assets/require-login.js"></script>
   <meta name="description" content="Liên doanh Việt - Nga Vietsovpetro · Xí nghiệp Dịch vụ Cảng và CƯVTTB">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Cấp phát BHLĐ · Quản lý HSE</title>
@@ -6244,6 +6245,8 @@ document.addEventListener('DOMContentLoaded',()=>{
         renderUnitPicker();
         if(_currentUnit){ renderTableNV(); renderNhomPanel(_currentUnit); }
         _updateNotifBadge();
+        // Vẽ lại bảng tổng quan, nếu không máy chưa có cache sẽ hiện 0 nhân sự
+        _dashNapTienTrinh().then(renderCPDashboard);
         // Cập nhật thẻ "Phê duyệt" + badge số mục chờ duyệt trên trang chủ.
         // (Trước đây thiếu dòng này → sau khi pull về phiếu/thay đổi mới,
         //  admin vẫn thấy badge cũ hoặc thẻ bị ẩn, tưởng là không có gì chờ duyệt.)

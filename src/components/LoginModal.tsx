@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { emailOf, errorMessage, supabase } from "@/lib/supabase";
 import { useAuth } from "./AuthProvider";
 import { ErrorBox, Field, OkBox } from "./Modal";
@@ -14,7 +14,12 @@ export function LoginModal({ onClose }: { onClose: () => void }) {
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [required, setRequired] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    setRequired(new URLSearchParams(location.search).get("required") === "1");
+  }, []);
 
   const set = (k: keyof typeof EMPTY) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -97,6 +102,7 @@ export function LoginModal({ onClose }: { onClose: () => void }) {
 
           {view === "login" && (
             <>
+              {required && <p className="muted" style={{ marginBottom: 14 }}>Trang bạn vừa mở có thông tin nội bộ, cần đăng nhập để xem.</p>}
               <form onSubmit={submitLogin}>
                 <Field label="Email" value={form.username} onChange={set("username")} placeholder="VD: sonlhh.sd" autoComplete="username" autoFocus />
                 <Field label="Mật khẩu" type="password" value={form.password} onChange={set("password")} placeholder="Nhập mật khẩu" autoComplete="current-password" />

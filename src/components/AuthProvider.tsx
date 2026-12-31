@@ -99,11 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         );
       }
       apply(p);
-      const next = nextPage();
-      if (next) {
-        location.href = next;
-        return;
-      }
+      if (nextPage()) return; // effect bên dưới chuyển trang
       if (location.search) history.replaceState(null, "", location.pathname);
       setLoginOpen(false);
     },
@@ -114,6 +110,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut();
     apply(null);
   }, [apply]);
+
+  // Đã đăng nhập sẵn mà bị trang cũ đưa về đây (mất hse_session) → quay lại trang đó
+  useEffect(() => {
+    const next = user && nextPage();
+    if (next && localStorage.getItem("hse_session")) location.replace(next);
+  }, [user]);
 
   const openLogin = useCallback(() => setLoginOpen(true), []);
 

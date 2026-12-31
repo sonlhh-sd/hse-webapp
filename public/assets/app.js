@@ -705,6 +705,7 @@
 
     // Trang huấn luyện đào tạo: custom renderer (module riêng)
     if(slug === "huan-luyen-dao-tao"){
+      if(!u){ renderShell(slug, needLoginNode("Hồ sơ huấn luyện có thông tin cá nhân, cần đăng nhập để xem.")); return; }
       if(!canView(u, slug)){ renderShell(slug, deniedNode()); return; }
       var hlContainer = renderShell(slug, el("div"));
       if(typeof window.renderHuanLuyen === "function"){

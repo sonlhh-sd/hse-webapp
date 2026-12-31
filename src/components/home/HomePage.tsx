@@ -32,7 +32,7 @@ function startOfToday(): Date {
 
 async function loadIncidentKpis(): Promise<Kpis> {
   const [inc, hrs] = await Promise.all([
-    supabase.from("TaiNan-SuCo_SuKien").select("*"),
+    supabase.from("TaiNan-SuCo_SuKien").select("id,loai,thoiGian"), // khách chỉ đọc được 3 cột này
     supabase.from("TaiNan-SuCo_GioCong").select("*"),
   ]);
   if (inc.error) throw inc.error;
@@ -82,7 +82,7 @@ export function HomePage() {
 
   return (
     <Shell home>
-      <div className={styles.withFeed}>
+      <div className={user ? styles.withFeed : undefined}>
         <section className="hero">
           <div className="hero-brand">
             <img className="hero-logo" src="/assets/vsp-logo-full.png" alt="Vietsovpetro — Giữ lửa cho Tương lai" />
@@ -113,11 +113,11 @@ export function HomePage() {
         {user && <MissingInspections user={user} />}
 
         <div className="launcher">
-          <Launcher title="Theo dõi & Báo cáo" group="theo-doi" user={user} />
-          <Launcher title="Ứng dụng nghiệp vụ" group="ung-dung" user={user} />
+          <Launcher title="Theo dõi & Báo cáo" group="theo-doi" user={user} guest={!user && !loading} />
+          <Launcher title="Ứng dụng nghiệp vụ" group="ung-dung" user={user} guest={!user && !loading} />
         </div>
       </div>
-      <ActivityFeed />
+      {user && <ActivityFeed />}
     </Shell>
   );
 }
@@ -135,17 +135,18 @@ function KpiTile({ href, icon: Icon, label, kpi }: { href: string; icon: LucideI
   );
 }
 
-function Launcher({ title, group, user }: { title: string; group: MenuItem["group"]; user: Profile | null }) {
+function Launcher({ title, group, user, guest }: { title: string; group: MenuItem["group"]; user: Profile | null; guest: boolean }) {
   const app = group === "ung-dung";
   return (
     <div className="launch-sec">
       <div className={`launch-h ${app ? "red" : "navy"}`}><span className="bar" />{title}</div>
       <div className="tile-grid">
-        {MENU.filter((m) => m.group === group).map(({ slug, href, title: label, icon: Icon }) => (
+        {MENU.filter((m) => m.group === group).map(({ slug, href, title: label, icon: Icon, loginRequired }) => (
           <a key={slug} className={app ? "tile tile-app" : "tile"} href={href}>
             <span className="tile-ic"><Icon size={26} /></span>
             <span className="tile-lbl">{label}</span>
             {user && !canEdit(user, slug) && <span className="tile-tag">chỉ xem</span>}
+            {guest && loginRequired && <span className="tile-tag">cần đăng nhập</span>}
           </a>
         ))}
       </div>
