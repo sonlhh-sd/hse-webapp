@@ -32,7 +32,7 @@ export const MENU: MenuItem[] = [
   { slug: "quan-ly-nha-thau", title: "Quản lý nhà thầu", icon: HardHat, group: "theo-doi", href: "/quan-ly-nha-thau" },
   { slug: "tap-the-xuat-sac", title: "Tập thể xuất sắc ATSKMT", icon: Trophy, group: "theo-doi", href: "/tap-the-xuat-sac", adminEditOnly: true },
   { slug: "cap-phat-bhld", title: "Cấp phát BHLĐ", icon: ShieldCheck, group: "ung-dung", href: "/cap-phat-bhld.html", loginRequired: true },
-  { slug: "huan-luyen-dao-tao", title: "Huấn luyện - Đào tạo", icon: GraduationCap, group: "ung-dung", href: "/portal.html#huan-luyen-dao-tao", loginRequired: true },
+  { slug: "huan-luyen-dao-tao", title: "Huấn luyện - Đào tạo", icon: GraduationCap, group: "ung-dung", href: "/huan-luyen-dao-tao", loginRequired: true },
   { slug: "bao-chay-tu-dong", title: "Báo cáo hệ thống báo cháy tự động", icon: Bell, group: "ung-dung", href: "/bao-chay-tu-dong.html" },
   { slug: "tra-cuu-atvsld", title: "Tra cứu ATVSLĐ", icon: BookOpen, group: "ung-dung", href: "/tra-cuu-atvsld" },
   { slug: "nhap-svodka", title: "Nhập thông tin an toàn trên Svodka", icon: Database, group: "ung-dung", href: "/nhap-svodka" },
