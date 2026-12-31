@@ -2,14 +2,16 @@
 
 import { ExternalLink, FileText, Plus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { logActivity, type ActivityEntry } from "@/lib/activity";
 import { formatDate } from "@/lib/format";
 import { canEdit } from "@/lib/profile";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "../AuthProvider";
+import styles from "../dataTable.module.css";
+import { DeleteModal } from "../DeleteModal";
 import { OkBox } from "../Modal";
 import { Shell } from "../Shell";
-import { SopDeleteModal, SopEditModal } from "./SopModals";
-import styles from "./SopPage.module.css";
+import { SopEditModal } from "./SopModals";
 import { isWebLink, SOP_TABLE, type Sop } from "./sop";
 
 type Dialog = { kind: "add" } | { kind: "edit" | "delete"; sop: Sop } | null;
@@ -55,6 +57,17 @@ export function SopPage() {
   };
   const close = useCallback(() => setDialog(null), []);
 
+  const done = (action: ActivityEntry["action"], verb: string, sop: Sop) => {
+    if (user) {
+      void logActivity(user, {
+        action, module: "SOP / Quy trình", detail: `đã ${verb} ${sop.ma_td ?? "SOP"} “${sop.ten_sop ?? ""}”`,
+        ref_table: "sop", ref_id: sop.id,
+      });
+    }
+    setNotice(`Đã ${verb} ${sop.ma_td ?? "tài liệu"}.`);
+    close();
+  };
+
   return (
     <Shell>
       <div className="page-title" style={{ display: "flex", alignItems: "center", gap: 9 }}>
@@ -71,7 +84,7 @@ export function SopPage() {
           className={`inp ${styles.search}`} type="search" aria-label="Tìm SOP" autoComplete="off"
           placeholder="Tìm theo mã hoặc tên SOP..." value={query} onChange={(e) => setQuery(e.target.value)}
         />
-        <select className={`inp ${styles.unit}`} aria-label="Lọc theo đơn vị" value={unit} onChange={(e) => setUnit(e.target.value)}>
+        <select className={`inp ${styles.filter}`} aria-label="Lọc theo đơn vị" value={unit} onChange={(e) => setUnit(e.target.value)}>
           <option value="">— Tất cả đơn vị —</option>
           {units.map((u) => <option key={u}>{u}</option>)}
         </select>
@@ -106,7 +119,7 @@ export function SopPage() {
                   <td className={styles.name}>{r.ten_sop}</td>
                   <td data-label="Đơn vị">{r.don_vi || "—"}</td>
                   <td data-label="Phê duyệt">{formatDate(r.ngay_pd)}</td>
-                  <td>
+                  <td className={styles.button}>
                     {r.link && isWebLink(r.link) ? (
                       <a className="btn btn-primary btn-sm" href={r.link} target="_blank" rel="noopener noreferrer">
                         <ExternalLink size={14} /> Xem
@@ -137,27 +150,26 @@ export function SopPage() {
 
       {editable && user && (dialog?.kind === "add" || dialog?.kind === "edit") && (
         <SopEditModal
-          user={user}
+          author={user.fullname || user.username}
           sop={dialog.kind === "edit" ? dialog.sop : undefined}
           onClose={close}
           onSaved={(saved) => {
             setRows((old) => [...(old ?? []).filter((r) => r.id !== saved.id), saved].sort(byCode));
-            setNotice(`Đã lưu ${saved.ma_td}.`);
-            close();
+            if (dialog.kind === "edit") done("update", "cập nhật", saved);
+            else done("create", "thêm", saved);
           }}
         />
       )}
-      {editable && user && dialog?.kind === "delete" && (
-        <SopDeleteModal
-          user={user}
-          sop={dialog.sop}
-          onClose={close}
+      {editable && dialog?.kind === "delete" && (
+        <DeleteModal
+          title="Xoá tài liệu SOP" table={SOP_TABLE} id={dialog.sop.id} onClose={close}
           onDeleted={() => {
             setRows((old) => (old ?? []).filter((r) => r.id !== dialog.sop.id));
-            setNotice(`Đã xoá ${dialog.sop.ma_td ?? "tài liệu"}.`);
-            close();
+            done("delete", "xoá", dialog.sop);
           }}
-        />
+        >
+          Xoá <b>{dialog.sop.ma_td}</b> – {dialog.sop.ten_sop}?
+        </DeleteModal>
       )}
     </Shell>
   );

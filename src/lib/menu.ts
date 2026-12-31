@@ -27,7 +27,7 @@ export const MENU: MenuItem[] = [
   { slug: "quan-ly-thiet-bi", title: "Quản lý thiết bị", icon: Wrench, group: "theo-doi", href: "/portal.html#quan-ly-thiet-bi" },
   { slug: "kham-suc-khoe", title: "Khám sức khoẻ nghề nghiệp", icon: Stethoscope, group: "theo-doi", href: "/kham-suc-khoe" },
   { slug: "moi-truong", title: "Xử lý chất thải", icon: Recycle, group: "theo-doi", href: "/moi-truong.html" },
-  { slug: "quan-ly-nha-thau", title: "Quản lý nhà thầu", icon: HardHat, group: "theo-doi", href: "/portal.html#quan-ly-nha-thau" },
+  { slug: "quan-ly-nha-thau", title: "Quản lý nhà thầu", icon: HardHat, group: "theo-doi", href: "/quan-ly-nha-thau" },
   { slug: "tap-the-xuat-sac", title: "Tập thể xuất sắc ATSKMT", icon: Trophy, group: "theo-doi", href: "/portal.html#tap-the-xuat-sac", adminEditOnly: true },
   { slug: "cap-phat-bhld", title: "Cấp phát BHLĐ", icon: ShieldCheck, group: "ung-dung", href: "/cap-phat-bhld.html" },
   { slug: "huan-luyen-dao-tao", title: "Huấn luyện - Đào tạo", icon: GraduationCap, group: "ung-dung", href: "/portal.html#huan-luyen-dao-tao" },

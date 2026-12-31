@@ -27,6 +27,10 @@ export function emailOf(username: string): string {
   return !s || s.includes("@") ? s : `${s}@${EMAIL_DOMAIN}`;
 }
 
+/** Lệnh sửa/xoá chạy xong nhưng không trúng dòng nào: đã bị xoá, hoặc RLS chặn. */
+export const ROW_GONE =
+  "Mục này không còn trên hệ thống, hoặc tài khoản của bạn không có quyền. Hãy tải lại trang.";
+
 export function errorMessage(e: unknown): string {
   if (e && typeof e === "object" && "message" in e) return String(e.message);
   return String(e);

@@ -85,3 +85,28 @@ export function Field({ label, value, onChange, ...input }: FieldProps) {
     </div>
   );
 }
+
+interface TextAreaProps {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  rows: number;
+  placeholder?: string;
+}
+
+export function TextArea({ label, value, onChange, ...area }: TextAreaProps) {
+  return (
+    <div className="field">
+      <label>
+        {label}
+        <textarea
+          {...area}
+          className="inp"
+          style={{ marginTop: 6, width: "100%", fontWeight: 400, resize: "vertical" }}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
+      </label>
+    </div>
+  );
+}

@@ -219,7 +219,7 @@
   /* -------- ĐIỀU HƯỚNG --------
      Trang nhẹ (shell) render qua portal.html#slug; trang nghiệp vụ lớn mở file .html riêng */
   // Trang đã chuyển sang React (src/app)
-  var REACT_PAGES = { "sop":1, "kham-suc-khoe":1 };
+  var REACT_PAGES = { "sop":1, "kham-suc-khoe":1, "quan-ly-nha-thau":1 };
   var STANDALONE_PAGES = {
     "tai-nan-su-co":1, "kiem-tra-cac-cap":1, "moi-truong":1,
     "ke-hoach":1, "cap-phat-bhld":1, "bao-chay-tu-dong":1
@@ -719,16 +719,6 @@
       var tbContainer = renderShell(slug, el("div"));
       if(typeof window.renderQuanLyThietBi === "function"){
         window.renderQuanLyThietBi(tbContainer, u, canEdit(u, slug), isAdmin(u));
-      }
-      return;
-    }
-
-    // Trang quản lý nhà thầu: custom renderer (module riêng)
-    if(slug === "quan-ly-nha-thau"){
-      if(!canView(u, slug)){ renderShell(slug, deniedNode()); return; }
-      var ntContainer = renderShell(slug, el("div"));
-      if(typeof window.renderQuanLyNhaThau === "function"){
-        window.renderQuanLyNhaThau(ntContainer, u, canEdit(u, slug) || isAdmin(u));
       }
       return;
     }

@@ -1,34 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { logActivity, type ActivityEntry } from "@/lib/activity";
 import { formatDateTime, toIsoDate } from "@/lib/format";
-import type { Profile } from "@/lib/profile";
-import { errorMessage, supabase } from "@/lib/supabase";
+import { errorMessage, ROW_GONE, supabase } from "@/lib/supabase";
 import { DateField } from "../DateField";
 import { ErrorBox, Field, Modal } from "../Modal";
 import { isWebLink, normCode, SOP_TABLE, type Sop } from "./sop";
 
-const GONE = "Tài liệu này không còn trên hệ thống, hoặc tài khoản của bạn không có quyền. Hãy tải lại trang.";
-
-function log(user: Profile, action: ActivityEntry["action"], verb: string, sop: Sop) {
-  void logActivity(user, {
-    action,
-    module: "SOP / Quy trình",
-    detail: `${verb} ${sop.ma_td ?? "SOP"} “${sop.ten_sop ?? ""}”`,
-    ref_table: "sop",
-    ref_id: sop.id,
-  });
-}
-
 interface EditProps {
-  user: Profile;
+  author: string;
   sop?: Sop;
   onClose: () => void;
   onSaved: (sop: Sop) => void;
 }
 
-export function SopEditModal({ user, sop, onClose, onSaved }: EditProps) {
+export function SopEditModal({ author, sop, onClose, onSaved }: EditProps) {
   const [code, setCode] = useState(sop?.ma_td ?? "");
   const [name, setName] = useState(sop?.ten_sop ?? "");
   const [unit, setUnit] = useState(sop?.don_vi ?? "");
@@ -67,7 +53,6 @@ export function SopEditModal({ user, sop, onClose, onSaved }: EditProps) {
       if (same) throw new Error(`mã ${ma_td} đã dùng cho “${same.ten_sop}”.`);
 
       const now = new Date().toISOString();
-      const author = user.fullname || user.username;
       const values = {
         ma_td, ten_sop, don_vi: unit || null, ngay_pd: approved || null, link: url || null,
         updatedAt: now, updatedBy: author,
@@ -78,10 +63,8 @@ export function SopEditModal({ user, sop, onClose, onSaved }: EditProps) {
         : table.insert({ ...values, id: crypto.randomUUID(), createdAt: now, createdBy: author })
       ).select();
       if (err) throw err;
-      if (!data.length) throw new Error(GONE);
-      const saved = data[0] as Sop;
-      log(user, sop ? "update" : "create", sop ? "đã cập nhật" : "đã thêm", saved);
-      onSaved(saved);
+      if (!data.length) throw new Error(ROW_GONE);
+      onSaved(data[0] as Sop);
     } catch (e) {
       setError(`Chưa lưu được: ${errorMessage(e)}`);
       setBusy(false);
@@ -119,48 +102,6 @@ export function SopEditModal({ user, sop, onClose, onSaved }: EditProps) {
           Sửa lần cuối: {formatDateTime(sop.updatedAt)}{sop.updatedBy && ` · bởi ${sop.updatedBy}`}
         </p>
       )}
-    </Modal>
-  );
-}
-
-interface DeleteProps {
-  user: Profile;
-  sop: Sop;
-  onClose: () => void;
-  onDeleted: () => void;
-}
-
-export function SopDeleteModal({ user, sop, onClose, onDeleted }: DeleteProps) {
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  const remove = async () => {
-    setError("");
-    setBusy(true);
-    try {
-      const { data, error: err } = await supabase.from(SOP_TABLE).delete().eq("id", sop.id).select("id");
-      if (err) throw err;
-      if (!data.length) throw new Error(GONE);
-      log(user, "delete", "đã xoá", sop);
-      onDeleted();
-    } catch (e) {
-      setError(`Chưa xoá được: ${errorMessage(e)}`);
-      setBusy(false);
-    }
-  };
-
-  return (
-    <Modal
-      title="Xoá tài liệu SOP" width={420} onClose={onClose} onSubmit={() => void remove()}
-      footer={
-        <>
-          <button type="button" className="btn btn-ghost" onClick={onClose}>Huỷ</button>
-          <button className="btn btn-danger" disabled={busy}>{busy ? "Đang xoá..." : "Xoá"}</button>
-        </>
-      }
-    >
-      <ErrorBox>{error}</ErrorBox>
-      <p>Xoá <b>{sop.ma_td}</b> – {sop.ten_sop}? Thao tác này không hoàn tác được.</p>
     </Modal>
   );
 }
