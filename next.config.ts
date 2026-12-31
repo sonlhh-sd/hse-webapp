@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
       { source: "/moi-truong", destination: "/xu-ly-chat-thai", permanent: false },
       { source: "/ke-hoach.html", destination: "/ke-hoach", permanent: false },
       { source: "/kiem-tra-cac-cap.html", destination: "/kiem-tra-cac-cap", permanent: false },
+      { source: "/bao-chay-tu-dong.html", destination: "/bao-chay-tu-dong", permanent: false },
       { source: "/tai-nan-su-co.html", destination: "/tai-nan-su-co", permanent: false },
     ];
   },

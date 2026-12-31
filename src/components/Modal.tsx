@@ -70,6 +70,8 @@ interface FieldProps {
   autoFocus?: boolean;
   disabled?: boolean;
   min?: number;
+  /** id của datalist gợi ý */
+  list?: string;
 }
 
 export function Field({ label, value, onChange, ...input }: FieldProps) {
