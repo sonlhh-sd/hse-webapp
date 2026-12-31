@@ -31,6 +31,12 @@ export function emailOf(username: string): string {
 export const ROW_GONE =
   "Mục này không còn trên hệ thống, hoặc tài khoản của bạn không có quyền. Hãy tải lại trang.";
 
+/** Lấy dữ liệu của một truy vấn, ném lỗi nếu truy vấn hỏng. */
+export function unwrap<T>(result: { data: T; error: unknown }): NonNullable<T> {
+  if (result.error) throw result.error;
+  return result.data as NonNullable<T>;
+}
+
 export function errorMessage(e: unknown): string {
   if (e && typeof e === "object" && "message" in e) return String(e.message);
   return String(e);

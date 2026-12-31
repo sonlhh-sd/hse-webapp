@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import { formatDateTime, toIsoDate } from "@/lib/format";
 import { errorMessage, ROW_GONE, supabase } from "@/lib/supabase";
 import { DateField } from "../DateField";
-import { ErrorBox, Field, Modal, TextArea } from "../Modal";
+import { ErrorBox, Field, Modal, Select, TextArea } from "../Modal";
 import {
   anchorChange, INCIDENT_TABLE, isoDay, SEVERITIES, toIncident, TYPES,
   type Incident, type IncidentType, type Otm, type Victim,
@@ -24,6 +24,8 @@ interface IncidentModalProps {
 type Draft<T> = T & { key: string };
 const draft = <T,>(v: T): Draft<T> => ({ ...v, key: crypto.randomUUID() });
 const undraft = <T,>({ key: _key, ...v }: Draft<T>) => v;
+
+const labels = (o: Record<string, { label: string }>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v.label]));
 
 const EMPTY_VICTIM: Victim = { hoTen: "", gioiTinh: "Nam", ngaySinh: "", chucDanh: "", ngayVaoLam: "" };
 const EMPTY_OTM: Otm = { noiDung: "", thoiHan: "", tinhTrang: "dang_thuc_hien" };
@@ -88,8 +90,8 @@ export function IncidentModal({ author, all, row, onClose, onSaved }: IncidentMo
     >
       <Field label="Tên tai nạn - sự cố *" value={ten} onChange={setTen} placeholder="VD: Tai nạn rơi vật từ trên cao tại cầu cảng số 2" autoFocus />
       <div className={styles.grid}>
-        <Choice label="Loại *" value={loai} onChange={(v) => setLoai(v as IncidentType)} options={TYPES} />
-        {accident && <Choice label="Mức độ *" value={mucDo} onChange={setMucDo} options={SEVERITIES} />}
+        <Select label="Loại *" value={loai} onChange={(v) => setLoai(v as IncidentType)} options={labels(TYPES)} />
+        {accident && <Select label="Mức độ *" value={mucDo} onChange={setMucDo} options={labels(SEVERITIES)} />}
         <DateField label="Thời gian xảy ra *" time defaultValue={thoiGian} onChange={setThoiGian} />
       </div>
       {change && <div className={styles.warn} role="status">{change}</div>}
@@ -102,7 +104,7 @@ export function IncidentModal({ author, all, row, onClose, onSaved }: IncidentMo
             return (
               <Item key={v.key} label="Bỏ nạn nhân này" onRemove={() => setVictims((old) => old.filter((x) => x.key !== v.key))}>
                 <Field label="Họ và tên" value={v.hoTen} onChange={(hoTen) => set({ hoTen })} />
-                <Choice label="Giới tính" value={v.gioiTinh} onChange={(gioiTinh) => set({ gioiTinh })} options={{ Nam: { label: "Nam" }, Nữ: { label: "Nữ" } }} />
+                <Select label="Giới tính" value={v.gioiTinh} onChange={(gioiTinh) => set({ gioiTinh })} options={{ Nam: "Nam", Nữ: "Nữ" }} />
                 <DateField label="Ngày sinh" defaultValue={toIsoDate(v.ngaySinh)} onChange={(ngaySinh) => set({ ngaySinh })} />
                 <Field label="Chức danh" value={v.chucDanh} onChange={(chucDanh) => set({ chucDanh })} />
                 <DateField label="Bắt đầu làm tại Vietsovpetro" defaultValue={toIsoDate(v.ngayVaoLam)} onChange={(ngayVaoLam) => set({ ngayVaoLam })} />
@@ -121,9 +123,9 @@ export function IncidentModal({ author, all, row, onClose, onSaved }: IncidentMo
                 <TextArea label="Nội dung" value={o.noiDung} onChange={(noiDung) => set({ noiDung })} rows={2} />
               </div>
               <DateField label="Thời hạn" defaultValue={toIsoDate(o.thoiHan)} onChange={(thoiHan) => set({ thoiHan })} />
-              <Choice
+              <Select
                 label="Tình trạng" value={o.tinhTrang} onChange={(v) => set({ tinhTrang: v as Otm["tinhTrang"] })}
-                options={{ dang_thuc_hien: { label: "Đang thực hiện" }, da_hoan_thanh: { label: "Đã hoàn thành" } }}
+                options={{ dang_thuc_hien: "Đang thực hiện", da_hoan_thanh: "Đã hoàn thành" }}
               />
             </Item>
           );
@@ -135,26 +137,6 @@ export function IncidentModal({ author, all, row, onClose, onSaved }: IncidentMo
       )}
       <ErrorBox>{error}</ErrorBox>
     </Modal>
-  );
-}
-
-interface ChoiceProps {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  options: Record<string, { label: string }>;
-}
-
-function Choice({ label, value, onChange, options }: ChoiceProps) {
-  return (
-    <div className="field">
-      <label>
-        {label}
-        <select className="inp" style={{ marginTop: 6, width: "100%", fontWeight: 400 }} value={value} onChange={(e) => onChange(e.target.value)}>
-          {Object.entries(options).map(([key, o]) => <option key={key} value={key}>{o.label}</option>)}
-        </select>
-      </label>
-    </div>
   );
 }
 

@@ -6,13 +6,14 @@ import { logActivity, type ActivityEntry } from "@/lib/activity";
 import { formatDate } from "@/lib/format";
 import { canEdit } from "@/lib/profile";
 import { supabase } from "@/lib/supabase";
+import { isWebLink } from "@/lib/web-link";
 import { useAuth } from "../AuthProvider";
 import styles from "../dataTable.module.css";
 import { DeleteModal } from "../DeleteModal";
 import { OkBox } from "../Modal";
 import { Shell } from "../Shell";
 import { SopEditModal } from "./SopModals";
-import { isWebLink, SOP_TABLE, type Sop } from "./sop";
+import { SOP_TABLE, type Sop } from "./sop";
 
 type Dialog = { kind: "add" } | { kind: "edit" | "delete"; sop: Sop } | null;
 

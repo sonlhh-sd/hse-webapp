@@ -13,14 +13,5 @@ export interface Sop {
   updatedBy: string | null;
 }
 
-/** Chỉ nhận http/https, chặn các dạng như "javascript:". */
-export function isWebLink(s: string): boolean {
-  try {
-    return ["http:", "https:"].includes(new URL(s).protocol);
-  } catch {
-    return false;
-  }
-}
-
 /** So mã không phân biệt hoa thường và khoảng trắng. */
 export const normCode = (s: string | null) => (s ?? "").replace(/\s+/g, "").toUpperCase();

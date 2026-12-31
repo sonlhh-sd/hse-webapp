@@ -113,3 +113,38 @@ export function TextArea({ label, value, onChange, ...area }: TextAreaProps) {
     </div>
   );
 }
+
+interface SelectProps {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  /** Giá trị → chữ hiển thị */
+  options: Record<string, string>;
+  placeholder?: string;
+  disabled?: boolean;
+}
+
+export function Select({ label, value, onChange, options, placeholder, disabled }: SelectProps) {
+  return (
+    <div className="field">
+      <label>
+        {label}
+        <select
+          className="inp" style={{ marginTop: 6, width: "100%", fontWeight: 400 }} disabled={disabled}
+          value={value} onChange={(e) => onChange(e.target.value)}
+        >
+          {placeholder !== undefined && <option value="">{placeholder}</option>}
+          {Object.entries(options).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+        </select>
+      </label>
+    </div>
+  );
+}
+
+export function Tick({ label, checked, disabled, onChange }: { label: ReactNode; checked: boolean; disabled?: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 9, fontSize: 13.5, fontWeight: 400, opacity: disabled ? 0.5 : 1 }}>
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /> {label}
+    </label>
+  );
+}

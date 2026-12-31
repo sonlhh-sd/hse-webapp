@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { formatDateTime, toIsoDate } from "@/lib/format";
 import { errorMessage, ROW_GONE, supabase } from "@/lib/supabase";
+import { isWebLink } from "@/lib/web-link";
 import { DateField } from "../DateField";
 import { ErrorBox, Field, Modal } from "../Modal";
-import { isWebLink, normCode, SOP_TABLE, type Sop } from "./sop";
+import { normCode, SOP_TABLE, type Sop } from "./sop";
 
 interface EditProps {
   author: string;
