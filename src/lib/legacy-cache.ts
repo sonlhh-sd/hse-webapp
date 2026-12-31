@@ -1,9 +1,8 @@
 /**
- * Các trang cũ trong public/ đọc người dùng và một số dữ liệu từ localStorage.
+ * Các trang cũ trong public/ đọc người dùng từ localStorage.
  * Phần React ghi lại đúng các khoá đó để hai phần chạy cùng nhau.
  * Xoá file này khi không còn trang cũ nào.
  */
-import type { PlanRow } from "./kpi";
 import type { Profile } from "./profile";
 
 const K_USERS = "hse_users";
@@ -27,7 +26,7 @@ function read<T>(key: string, fallback: T): T {
   }
 }
 
-export function writeCache(key: string, value: unknown): void {
+function writeCache(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (e) {
@@ -47,28 +46,4 @@ export function setLegacyUser(profile: Profile | null): void {
   );
   writeCache(K_USERS, [...others, profile]);
   writeCache(K_SESSION, profile.username);
-}
-
-/** Danh sách công việc theo trang, dùng cho khối "Kế hoạch tháng này" ở các trang cũ. */
-export function writePlanLinks(once: PlanRow[], recurring: PlanRow[], statusOf: (r: PlanRow) => string): void {
-  const links: Record<string, unknown[]> = {};
-  const add = (row: PlanRow, entry: unknown) => {
-    const pages = Array.isArray(row.pages) && row.pages.length ? row.pages : ["ke-hoach"];
-    for (const slug of pages) (links[slug] ??= []).push(entry);
-  };
-  for (const r of once) {
-    add(r, {
-      id: r.id, type: "oncetime", name: r.name, start: r.start, end: r.end, status: statusOf(r),
-      completionDate: r.completionDate || "", completionReport: r.completionReport || "",
-      chuTri: r.chuTri, phoiHop: r.phoiHop, coSo: r.coSo, ghiChu: r.ghiChu,
-    });
-  }
-  for (const r of recurring) {
-    add(r, {
-      id: r.id, type: "recurring", name: r.name, allMonths: r.allMonths, months: r.months || [],
-      execDay: r.execDay, lastDay: r.lastDay,
-      chuTri: r.chuTri, phoiHop: r.phoiHop, coSo: r.coSo, ghiChu: r.ghiChu,
-    });
-  }
-  writeCache("hse_ke_hoach_links", links);
 }

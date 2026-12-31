@@ -22,7 +22,7 @@ export interface MenuItem {
  * Chuyển xong trang nào thì đổi href của trang đó.
  */
 export const MENU: MenuItem[] = [
-  { slug: "ke-hoach", title: "Kế hoạch", icon: CalendarDays, group: "theo-doi", href: "/ke-hoach.html" },
+  { slug: "ke-hoach", title: "Kế hoạch", icon: CalendarDays, group: "theo-doi", href: "/ke-hoach" },
   { slug: "tai-nan-su-co", title: "Tai nạn - Sự cố", icon: TriangleAlert, group: "theo-doi", href: "/tai-nan-su-co", loginRequired: true },
   { slug: "sop", title: "SOP", icon: FileText, group: "theo-doi", href: "/sop", adminEditOnly: true },
   { slug: "kiem-tra-cac-cap", title: "Kiểm tra các cấp", icon: ListChecks, group: "theo-doi", href: "/kiem-tra-cac-cap.html" },

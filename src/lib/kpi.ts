@@ -1,4 +1,4 @@
-/** Quy tắc tính số liệu dùng ở trang chủ, trang Tai nạn - Sự cố; kế hoạch giống ke-hoach.html. */
+/** Quy tắc tính số liệu dùng ở trang chủ, trang Tai nạn - Sự cố và trang Kế hoạch. */
 
 export interface IncidentRow {
   id: string;
@@ -14,13 +14,9 @@ export interface HoursRow {
 }
 
 export interface PlanRow {
-  id: string;
-  loai: string;
   status: string | null;
   start: string | null;
   end: string | null;
-  pages?: string[] | null;
-  [key: string]: unknown;
 }
 
 export type Tone = "" | "green" | "amber" | "red";
@@ -112,6 +108,7 @@ export function incidentsInYear(incidents: IncidentRow[], today: Date): Kpi {
   };
 }
 
+/** Chỉ "Đã hoàn thành" do người nhập báo; các tình trạng khác tính theo ngày. */
 export function planStatus(r: PlanRow, today: Date): string {
   if (r.status === "Đã hoàn thành") return r.status;
   const end = parseDate(r.end);

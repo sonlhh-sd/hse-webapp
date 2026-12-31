@@ -2,7 +2,7 @@ import type { Profile } from "./profile";
 import { supabase } from "./supabase";
 
 export interface ActivityEntry {
-  action: "create" | "update" | "delete";
+  action: "create" | "update" | "delete" | "complete";
   module: string;
   detail: string;
   ref_table: string;

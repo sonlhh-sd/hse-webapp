@@ -3,10 +3,9 @@
 import { CalendarDays, Clock, TriangleAlert, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
-  incidentsInYear, planStatus, planSummary, safeHours,
+  incidentsInYear, planSummary, safeHours,
   type HoursRow, type IncidentRow, type Kpi, type PlanRow,
 } from "@/lib/kpi";
-import { writeCache, writePlanLinks } from "@/lib/legacy-cache";
 import { hrefOfSlug, MENU, type MenuItem } from "@/lib/menu";
 import { canEdit, type Profile } from "@/lib/profile";
 import { errorMessage, supabase } from "@/lib/supabase";
@@ -46,16 +45,9 @@ async function loadIncidentKpis(): Promise<Kpis> {
 }
 
 async function loadPlanKpi(): Promise<Kpis> {
-  const { data, error } = await supabase.from("KeHoach").select("*");
+  const { data, error } = await supabase.from("KeHoach").select("status,start,end").eq("loai", "mot_lan");
   if (error) throw error;
-  const rows = data as PlanRow[];
-  const once = rows.filter((r) => r.loai === "mot_lan");
-  const recurring = rows.filter((r) => r.loai === "lap_lai");
-  const today = startOfToday();
-  if (once.length) writeCache("hse_ke_hoach_mot_lan", once);
-  if (recurring.length) writeCache("hse_ke_hoach_lap_lai", recurring);
-  writePlanLinks(once, recurring, (r) => planStatus(r, today));
-  return { plan: planSummary(once, today) };
+  return { plan: planSummary(data as PlanRow[], startOfToday()) };
 }
 
 export function HomePage() {
@@ -106,7 +98,7 @@ export function HomePage() {
           <div className="hero-kpis">
             <KpiTile href="/tai-nan-su-co" icon={Clock} label="Giờ công lao động an toàn" kpi={kpis.hours} />
             <KpiTile href="/tai-nan-su-co" icon={TriangleAlert} label="Tai nạn · Sự cố trong năm" kpi={kpis.incidents} />
-            <KpiTile href="/ke-hoach.html" icon={CalendarDays} label="Kế hoạch đang thực hiện" kpi={kpis.plan} />
+            <KpiTile href="/ke-hoach" icon={CalendarDays} label="Kế hoạch đang thực hiện" kpi={kpis.plan} />
           </div>
         </section>
 

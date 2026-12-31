@@ -4,21 +4,12 @@
  * theo dõi từ 2026-04, tháng đã qua mà chưa có bản ghi thì tính là chưa nộp.
  */
 import type { Profile } from "./profile";
-import { toArray } from "./profile";
+import { unitNames, unitsOfPage, type UnitRow } from "./units";
 
 const FROM = 2026 * 12 + 3; // 2026-04
 const LEVELS = ["cap1", "cap2"] as const;
 const LEVEL_LABEL = { cap1: "cấp 1", cap2: "cấp 2" };
 const PAGE = "kiem-tra-cac-cap";
-
-export interface UnitRow {
-  ma: string;
-  ten: string;
-  ten_cu: unknown;
-  sort: number | null;
-  active: boolean | null;
-  pages: unknown;
-}
 
 export interface InspectionRow {
   type: string | null;
@@ -29,11 +20,6 @@ export interface InspectionRow {
 export interface MissingUnit {
   unit: string;
   months: string[];
-}
-
-/** So khớp tên: bỏ hoa/thường, gộp khoảng trắng, quy mọi gạch ngang về "-". */
-function norm(s: unknown): string {
-  return String(s ?? "").replace(/[‐-―−]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
 function monthIndex(v: string | null): number | null {
@@ -47,19 +33,8 @@ function monthIndex(v: string | null): number | null {
 export function missingSubmissions(
   units: UnitRow[], rows: InspectionRow[], user: Profile, today: Date,
 ): MissingUnit[] {
-  // Mọi tên từng dùng (mã, tên hiện tại, tên cũ) → tên hiện tại
-  const alias = new Map<string, string>();
-  for (const u of units) for (const old of toArray(u.ten_cu)) alias.set(norm(old), norm(u.ten));
-  for (const u of units) {
-    alias.set(norm(u.ma), norm(u.ten));
-    alias.set(norm(u.ten), norm(u.ten));
-  }
-  const key = (name: unknown) => alias.get(norm(name)) ?? norm(name);
-
-  let tracked = units
-    .filter((u) => u.active !== false && toArray(u.pages).includes(PAGE))
-    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0) || a.ten.localeCompare(b.ten, "vi"))
-    .map((u) => u.ten);
+  const { key } = unitNames(units);
+  let tracked = unitsOfPage(units, PAGE);
 
   if (user.role !== "admin") {
     const mine =

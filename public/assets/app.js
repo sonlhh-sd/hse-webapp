@@ -219,10 +219,10 @@
   /* -------- ĐIỀU HƯỚNG --------
      Trang nhẹ (shell) render qua portal.html#slug; trang nghiệp vụ lớn mở file .html riêng */
   // Trang đã chuyển sang React (src/app)
-  var REACT_PAGES = { "sop":1, "kham-suc-khoe":1, "quan-ly-nha-thau":1, "tai-nan-su-co":1 };
+  var REACT_PAGES = { "sop":1, "kham-suc-khoe":1, "quan-ly-nha-thau":1, "tai-nan-su-co":1, "ke-hoach":1 };
   var STANDALONE_PAGES = {
     "kiem-tra-cac-cap":1, "moi-truong":1,
-    "ke-hoach":1, "cap-phat-bhld":1, "bao-chay-tu-dong":1
+    "cap-phat-bhld":1, "bao-chay-tu-dong":1
   };
   function pageHref(slug){
     if(REACT_PAGES[slug]) return "/" + slug;
@@ -1003,7 +1003,7 @@
       '<div class="hero-kpis">'+
         kpi("kpi-safe-hours", "/tai-nan-su-co", "clock",          "Giờ công lao động an toàn")+
         kpi("kpi-incidents",  "/tai-nan-su-co", "triangle-alert", "Tai nạn · Sự cố năm "+y)+
-        kpi("kpi-plan",       "ke-hoach.html",      "calendar-days",  "Kế hoạch đang thực hiện")+
+        kpi("kpi-plan",       "/ke-hoach",      "calendar-days",  "Kế hoạch đang thực hiện")+
       '</div>');
   }
 
@@ -2389,7 +2389,7 @@
     section.innerHTML =
       '<div class="section-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'+
         '<span><svg class="lic-emoji" width="1.05em" height="1.05em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg> Kế hoạch ' + monthLabel + '</span>'+
-        '<a href="ke-hoach.html" style="font-size:12px;color:var(--brand);font-weight:600;text-decoration:none">→ Xem & quản lý kế hoạch</a>'+
+        '<a href="/ke-hoach" style="font-size:12px;color:var(--brand);font-weight:600;text-decoration:none">→ Xem & quản lý kế hoạch</a>'+
       '</div>';
 
     // --- Cảnh báo trễ hạn ---
@@ -2516,7 +2516,7 @@
     section.innerHTML =
       '<div class="section-h" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'+
         '<span><svg class="lic-emoji" width="1.05em" height="1.05em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg> Kế hoạch ' + monthLabel + '</span>'+
-        '<a href="ke-hoach.html" style="font-size:12px;color:var(--brand);font-weight:600;text-decoration:none">→ Xem & quản lý kế hoạch</a>'+
+        '<a href="/ke-hoach" style="font-size:12px;color:var(--brand);font-weight:600;text-decoration:none">→ Xem & quản lý kế hoạch</a>'+
       '</div>';
 
     if(overdueTasks.length){
