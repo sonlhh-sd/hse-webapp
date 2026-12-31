@@ -22,7 +22,7 @@ export interface MenuItem {
 export const MENU: MenuItem[] = [
   { slug: "ke-hoach", title: "Kế hoạch", icon: CalendarDays, group: "theo-doi", href: "/ke-hoach.html" },
   { slug: "tai-nan-su-co", title: "Tai nạn - Sự cố", icon: TriangleAlert, group: "theo-doi", href: "/tai-nan-su-co.html" },
-  { slug: "sop", title: "SOP", icon: FileText, group: "theo-doi", href: "/portal.html#sop", adminEditOnly: true },
+  { slug: "sop", title: "SOP", icon: FileText, group: "theo-doi", href: "/sop", adminEditOnly: true },
   { slug: "kiem-tra-cac-cap", title: "Kiểm tra các cấp", icon: ListChecks, group: "theo-doi", href: "/kiem-tra-cac-cap.html" },
   { slug: "quan-ly-thiet-bi", title: "Quản lý thiết bị", icon: Wrench, group: "theo-doi", href: "/portal.html#quan-ly-thiet-bi" },
   { slug: "kham-suc-khoe", title: "Khám sức khoẻ nghề nghiệp", icon: Stethoscope, group: "theo-doi", href: "/kham-suc-khoe" },

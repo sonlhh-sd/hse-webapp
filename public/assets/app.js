@@ -218,11 +218,14 @@
 
   /* -------- ĐIỀU HƯỚNG --------
      Trang nhẹ (shell) render qua portal.html#slug; trang nghiệp vụ lớn mở file .html riêng */
+  // Trang đã chuyển sang React (src/app)
+  var REACT_PAGES = { "sop":1, "kham-suc-khoe":1 };
   var STANDALONE_PAGES = {
     "tai-nan-su-co":1, "kiem-tra-cac-cap":1, "moi-truong":1,
-    "ke-hoach":1, "cap-phat-bhld":1, "kham-suc-khoe":1, "bao-chay-tu-dong":1
+    "ke-hoach":1, "cap-phat-bhld":1, "bao-chay-tu-dong":1
   };
   function pageHref(slug){
+    if(REACT_PAGES[slug]) return "/" + slug;
     return STANDALONE_PAGES[slug] ? (slug + ".html") : ("portal.html#" + slug);
   }
 
@@ -698,14 +701,6 @@
       }
       if(!isAdmin(u)){ renderShell(slug, deniedNode()); return; }
       var c = renderShell(slug, el("div")); renderAdmin(c); return;
-    }
-
-    // Trang SOP: custom renderer
-    if(slug === "sop"){
-      if(!canView(u, slug)){ renderShell(slug, deniedNode()); return; }
-      var sopContainer = renderShell(slug, el("div"));
-      renderSop(sopContainer, u, isAdmin(u));
-      return;
     }
 
     // Trang huấn luyện đào tạo: custom renderer (module riêng)
@@ -2565,210 +2560,6 @@
 
     section.id = "dash-kh-section";
     wrap.appendChild(section);
-  }
-
-  /* =========================================================
-     RENDER: TRANG SOP
-     ========================================================= */
-  var K_SOP = "hse_sop";
-  function fmtSopDate(s){
-    // Chuẩn hoá ISO → YYYY-MM-DD trước, rồi hiển thị DD/MM/YYYY
-    var d = sheetDateToLocal(s);
-    if(!d) return "—";
-    var parts = d.split("-");
-    if(parts.length === 3) return parts[2]+"/"+parts[1]+"/"+parts[0];
-    return d;
-  }
-
-  function getSops(){ return load(K_SOP, []); }
-  function setSops(arr){
-    save(K_SOP, arr);
-    if(typeof DB !== "undefined" && DB.isReady()){
-      DB.bulkWrite("sop", arr).catch(function(e){ console.warn("[SOP] Sync Sheets thất bại:", e); });
-    }
-  }
-
-  function renderSop(container, u, admin){
-    container.innerHTML = "";
-
-    // ── Tiêu đề trang ──
-    var descText = admin
-      ? 'Bạn có quyền thêm, chỉnh sửa và xoá tài liệu SOP.'
-      : 'Bạn chỉ có quyền xem danh sách tài liệu SOP.';
-    container.appendChild(el("div","",
-      '<div class="page-title"><svg class="lic-emoji" width="1.05em" height="1.05em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> '+esc((menuBySlug("sop")||{}).pageTitle||"SOP")+'</div>'+
-      '<div class="page-desc">'+esc(descText)+'</div>'));
-
-    // ── Toolbar: tìm kiếm + lọc đơn vị + nút thêm (admin) ──
-    var bar = el("div","toolbar");
-    bar.innerHTML =
-      '<input class="inp" id="sop-q" type="search" name="tim-sop" autocomplete="off" placeholder="Tìm theo mã hoặc tên SOP..." style="min-width:220px">'+
-      '<select class="inp" id="sop-filter-dv" style="min-width:180px">'+
-        '<option value="">— Tất cả đơn vị —</option>'+
-      '</select>'+
-      '<div class="spacer"></div>'+
-      (admin ? '<button class="btn btn-accent" id="sop-add">＋ Thêm SOP</button>' : '');
-    container.appendChild(bar);
-
-    // ── Bảng danh sách ──
-    var tw = el("div","table-wrap");
-    var tbl = el("table"); tbl.id = "sop-tbl"; tw.appendChild(tbl); container.appendChild(tw);
-
-    // ── Modal thêm/sửa (chỉ admin) ──
-    var modal = null;
-    if(admin){ modal = buildSopModal(); container.appendChild(modal.bg); }
-
-    // ── Cập nhật dropdown đơn vị ──
-    function refreshDvOptions(){
-      var sops = getSops();
-      var dvSet = {};
-      sops.forEach(function(s){ if(s.don_vi) dvSet[s.don_vi] = true; });
-      var sel = document.getElementById("sop-filter-dv");
-      if(!sel) return;
-      var cur = sel.value;
-      sel.innerHTML = '<option value="">— Tất cả đơn vị —</option>';
-      Object.keys(dvSet).sort().forEach(function(dv){
-        var opt = document.createElement("option");
-        opt.value = dv; opt.textContent = dv;
-        if(dv === cur) opt.selected = true;
-        sel.appendChild(opt);
-      });
-    }
-
-    // ── Vẽ bảng ──
-    function draw(){
-      var q   = (document.getElementById("sop-q")||{value:""}).value.toLowerCase();
-      var dv  = (document.getElementById("sop-filter-dv")||{value:""}).value;
-      var sops = getSops().filter(function(s){
-        var matchQ = !q || (s.ma_td||"").toLowerCase().indexOf(q)!==-1 || (s.ten_sop||"").toLowerCase().indexOf(q)!==-1;
-        var matchDv = !dv || s.don_vi === dv;
-        return matchQ && matchDv;
-      });
-      var html = '<thead><tr>'+
-        '<th style="width:130px">Mã tài liệu</th>'+
-        '<th>Tên SOP</th>'+
-        '<th style="width:180px">Đơn vị thực hiện</th>'+
-        '<th style="width:120px">Ngày phê duyệt</th>'+
-        '<th style="width:120px;text-align:center">Tài liệu</th>'+
-        (admin ? '<th style="width:110px;text-align:center">Thao tác</th>' : '')+
-        '</tr></thead><tbody>';
-      if(!sops.length){
-        html += '<tr><td colspan="'+(admin?6:5)+'" class="muted" style="text-align:center;padding:28px">Không có tài liệu SOP nào.</td></tr>';
-      }
-      sops.forEach(function(s){
-        html += '<tr>'+
-          '<td><span style="font-family:monospace;font-size:12.5px;color:var(--primary);font-weight:600">'+esc(s.ma_td||'—')+'</span></td>'+
-          '<td style="font-weight:700;color:var(--text);font-size:13.5px">'+esc(s.ten_sop||'')+'</td>'+
-          '<td style="color:var(--text-muted)">'+esc(s.don_vi||'—')+'</td>'+
-          '<td style="color:var(--text-muted);font-size:12.5px">'+esc(fmtSopDate(s.ngay_pd))+'</td>'+
-          '<td style="text-align:center">'+
-            (s.link ? '<a href="'+esc(s.link)+'" target="_blank" title="Xem tài liệu" style="display:inline-flex;align-items:center;gap:5px;background:var(--primary);color:white;text-decoration:none;padding:5px 12px;border-radius:6px;font-size:12.5px;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg> Xem</a>' : '<span title="Chưa đính kèm tài liệu" style="display:inline-flex;color:#94a3b8"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span>')+
-          '</td>'+
-          (admin ?
-            '<td style="text-align:center">'+
-              '<button class="btn btn-ghost btn-sm" data-act="edit" data-id="'+esc(s.id)+'">Sửa</button> '+
-              '<button class="btn btn-danger btn-sm" data-act="del" data-id="'+esc(s.id)+'">Xoá</button>'+
-            '</td>' : '')+
-          '</tr>';
-      });
-      html += '</tbody>';
-      tbl.innerHTML = html;
-
-      if(admin){
-        Array.prototype.forEach.call(tbl.querySelectorAll("button[data-act]"), function(b){
-          b.addEventListener("click", function(){
-            var id = b.getAttribute("data-id"), act = b.getAttribute("data-act");
-            if(act==="edit"){ var rec = getSops().filter(function(x){return x.id===id;})[0]; if(rec) modal.open(rec); }
-            else if(act==="del"){ delSop(id); }
-          });
-        });
-      }
-    }
-
-    function delSop(id){
-      if(!confirm("Xoá tài liệu SOP này?")) return;
-      setSops(getSops().filter(function(x){ return x.id !== id; }));
-      refreshDvOptions(); draw();
-    }
-
-    if(admin){
-      modal.onSave = function(data, editId){
-        var arr = getSops();
-        if(editId){
-          arr.forEach(function(x){ if(x.id===editId){ x.ma_td=data.ma_td; x.ten_sop=data.ten_sop; x.don_vi=data.don_vi; x.ngay_pd=data.ngay_pd; x.link=data.link; } });
-        } else {
-          arr.push({ id: Date.now().toString(36), ma_td:data.ma_td, ten_sop:data.ten_sop, don_vi:data.don_vi, ngay_pd:data.ngay_pd, link:data.link });
-        }
-        setSops(arr); refreshDvOptions(); draw();
-      };
-      document.getElementById("sop-add").addEventListener("click", function(){ modal.open(null); });
-    }
-
-    document.getElementById("sop-q").addEventListener("input", draw);
-    document.getElementById("sop-filter-dv").addEventListener("change", draw);
-
-    // Load từ Sheets nếu đã kết nối
-    if(typeof DB !== "undefined" && DB.isReady()){
-      DB.getAll("sop").then(function(rows){
-        if(rows && rows.length){ save(K_SOP, rows); refreshDvOptions(); draw(); }
-      }).catch(function(e){ console.warn("[SOP] Pull thất bại:", e && e.message || e); });
-    }
-
-    refreshDvOptions(); draw();
-  }
-
-  function buildSopModal(){
-    var bg = el("div","modal-bg"); bg.id = "sop-modal";
-    bg.innerHTML =
-      '<div class="modal" style="max-width:480px">'+
-        '<div class="modal-h"><span id="sop-mt">Thêm SOP</span><button class="x" id="sop-mx">×</button></div>'+
-        '<div class="modal-b">'+
-          '<div class="field"><label>Mã tài liệu <span style="color:var(--accent)">*</span></label><input class="inp" id="sop-ma" style="width:100%" placeholder="Nhập mã tài liệu"></div>'+
-          '<div class="field"><label>Tên SOP <span style="color:var(--accent)">*</span></label><input class="inp" id="sop-ten" style="width:100%" placeholder="Tên đầy đủ của SOP"></div>'+
-          '<div class="field"><label>Đơn vị thực hiện</label><input class="inp" id="sop-dv" style="width:100%" placeholder="Nhập đơn vị thực hiện"></div>'+
-          '<div class="field"><label>Ngày phê duyệt</label><input class="inp" id="sop-nd" type="date" style="width:100%"></div>'+
-          '<div class="field"><label>Link tài liệu</label><input class="inp" id="sop-lk" style="width:100%" placeholder="https://..."></div>'+
-        '</div>'+
-        '<div class="modal-f"><button class="btn btn-ghost" id="sop-mc">Huỷ</button><button class="btn btn-accent" id="sop-ms">Lưu</button></div>'+
-      '</div>';
-
-    var editId = null;
-    var api = { bg: bg, onSave: null };
-
-    api.open = function(rec){
-      editId = rec ? rec.id : null;
-      $("#sop-mt",bg).textContent = rec ? "Chỉnh sửa SOP" : "Thêm SOP mới";
-      $("#sop-ma",bg).value  = rec ? (rec.ma_td||"")   : "";
-      $("#sop-ten",bg).value = rec ? (rec.ten_sop||"")  : "";
-      $("#sop-dv",bg).value  = rec ? (rec.don_vi||"")   : "";
-      if(window.HSEDate) HSEDate.setValue($("#sop-nd",bg), rec ? (rec.ngay_pd||"") : "");
-      else $("#sop-nd",bg).value  = rec ? (sheetDateToLocal(rec.ngay_pd)||"")  : "";
-      $("#sop-lk",bg).value  = rec ? (rec.link||"")     : "";
-      bg.classList.add("open");
-    };
-    function close(){ bg.classList.remove("open"); }
-
-    $("#sop-mx",bg).addEventListener("click", close);
-    $("#sop-mc",bg).addEventListener("click", close);
-    bg.addEventListener("click", function(e){ if(e.target===bg) close(); });
-
-    $("#sop-ms",bg).addEventListener("click", function(){
-      var ma  = $("#sop-ma",bg).value.trim();
-      var ten = $("#sop-ten",bg).value.trim();
-      if(!ma || !ten){ alert("Vui lòng nhập Mã tài liệu và Tên SOP."); return; }
-      if(api.onSave){
-        api.onSave({
-          ma_td:   ma,
-          ten_sop: ten,
-          don_vi:  $("#sop-dv",bg).value.trim(),
-          ngay_pd: window.HSEDate ? HSEDate.getValue($("#sop-nd",bg)) : $("#sop-nd",bg).value,
-          link:    $("#sop-lk",bg).value.trim()
-        }, editId);
-      }
-      close();
-    });
-
-    return api;
   }
 
   /* -------- XUẤT API -------- */

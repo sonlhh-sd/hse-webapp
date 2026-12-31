@@ -174,7 +174,7 @@
     ke_hoach_mot_lan: "ke-hoach.html", ke_hoach_lap_lai: "ke-hoach.html",
     pccc_devices: "bao-chay-tu-dong.html", pccc_errors: "bao-chay-tu-dong.html",
     pccc_confirms: "bao-chay-tu-dong.html",
-    hl_nhansu: "portal.html#huan-luyen-dao-tao", sop: "portal.html#sop",
+    hl_nhansu: "portal.html#huan-luyen-dao-tao", sop: "/sop",
     tap_the_xuat_sac: "portal.html#tap-the-xuat-sac",
     phieu_requests: "cap-phat-bhld.html", cap_phat_tien_trinh: "cap-phat-bhld.html",
     nhanvien: "cap-phat-bhld.html"

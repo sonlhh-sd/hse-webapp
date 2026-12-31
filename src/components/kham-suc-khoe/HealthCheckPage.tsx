@@ -2,6 +2,7 @@
 
 import { Stethoscope } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { formatDateTime } from "@/lib/format";
 import { canEdit } from "@/lib/profile";
 import { errorMessage, supabase } from "@/lib/supabase";
 import { useAuth } from "../AuthProvider";
@@ -30,11 +31,6 @@ interface HealthRow {
 
 const num = (v: unknown) => parseFloat(String(v)) || 0;
 const fmt = (n: number) => n.toLocaleString("vi-VN");
-const two = (n: number) => String(n).padStart(2, "0");
-function dateTime(iso: string): string {
-  const d = new Date(iso);
-  return `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}`;
-}
 
 export function HealthCheckPage() {
   const { user, loading } = useAuth();
@@ -151,7 +147,7 @@ function RoundCard({ round, row, onEdit }: { round: Round; row?: HealthRow; onEd
       )}
       {row?.updatedAt && (
         <div className={styles.meta}>
-          Cập nhật: {dateTime(row.updatedAt)}{row.updatedBy && ` · bởi ${row.updatedBy}`}
+          Cập nhật: {formatDateTime(row.updatedAt)}{row.updatedBy && ` · bởi ${row.updatedBy}`}
         </div>
       )}
       {onEdit && (
