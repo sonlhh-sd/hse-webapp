@@ -1,0 +1,68 @@
+/* Dính trên đầu màn hình để người đang cuộn ở dưới vẫn thấy kết quả lưu */
+.notice{position:sticky;top:calc(var(--header-h) + 8px);z-index:10}
+.draft{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+
+.segments{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.segments button{border:none;border-left:1px solid var(--border);background:none;padding:8px 13px;font-size:13px;color:var(--text-muted)}
+.segments button:first-child{border-left:none}
+.segments button[aria-pressed=true]{background:var(--brand);color:#fff;font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:11px;margin-bottom:14px}
+.stat{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-top:4px solid var(--brand);border-radius:10px;padding:11px 14px;font-size:12.5px;color:var(--text-muted)}
+.stat b{font-size:21px;line-height:1.4;color:var(--primary)}
+.stat small{font-size:12px;font-weight:500;color:var(--text-muted)}
+.stat em{min-height:16px;font-size:11.5px;font-style:normal}
+.statWarn{border-top-color:var(--warning)}
+.statWarn em{color:var(--warn);font-weight:600}
+
+/* Biểu đồ. Cặp màu đã kiểm tra phân biệt được với người mù màu */
+.chart{margin:0 0 14px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px 8px}
+.chart figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:12.5px;color:var(--text-muted);margin-bottom:10px}
+.chart figcaption b{margin-right:auto;font-size:14px;color:var(--primary)}
+.chart i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
+.hazard{fill:#C62F35;background:#C62F35}
+.normal{fill:#2F7FC8;background:#2F7FC8}
+.plot{position:relative}
+.plot svg{display:block}
+.plot text{font-size:11px;fill:var(--text-muted)}
+.grid{stroke:var(--line)}
+.axis{stroke:var(--border)}
+.hit{fill:transparent}
+.active{fill:var(--vsp-blue-50)}
+.tip{position:absolute;top:0;display:flex;flex-direction:column;width:200px;background:var(--text);color:#fff;border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.55;pointer-events:none}
+
+/* Bảng */
+.table th{text-align:center;white-space:normal}
+.table small{font-weight:400;text-transform:none}
+.table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.table .month{position:sticky;left:0;background:#fff;font-weight:600;white-space:nowrap}
+.table .none{text-align:center;color:var(--text-muted);font-style:italic}
+.zero{color:var(--text-muted)}
+.missing td,.table .missing .month{background:var(--warn-bg)}
+.total td,.table .total .month{background:var(--vsp-blue-50);font-weight:700}
+
+/* Hộp nhập */
+.group{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;border:1px solid var(--border);border-radius:9px;padding:8px 14px 6px;margin:0 0 14px;min-width:0}
+.group legend{padding:0 6px;font-size:13px;font-weight:700;color:var(--primary)}
+.input{font-size:12.5px;font-weight:600}
+.input input{width:100%;margin-top:4px;font-weight:400}
+.input input[aria-invalid=true]{border-color:var(--bad)}
+.input small{display:block;min-height:17px;font-size:11.5px;font-weight:400;color:var(--text-muted)}
+.input .bad{color:var(--bad)}
+.input .warn{color:var(--warn);font-weight:600}
+.hint{background:var(--info-bg);color:var(--info);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.confirm{background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);border-radius:9px;padding:11px 14px;margin-bottom:12px;font-size:13px}
+.confirm ul{margin:6px 0 0;padding-left:18px}
+
+@media(max-width:768px){
+  .segments{width:100%}
+  .segments button{flex:1;padding:8px 4px;font-size:12px}
+  .stats{grid-template-columns:1fr 1fr}
+  .group{grid-template-columns:1fr}
+  .table .num{text-align:left}
+  .table .month{position:static;font-size:15px;background:none}
+  .table .none{text-align:left}
+  .table .zero{display:none}
+  .table .missing,.table .total{background:var(--warn-bg)}
+  .table .total{background:var(--vsp-blue-50)}
+}

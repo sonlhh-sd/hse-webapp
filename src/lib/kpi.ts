@@ -1,5 +1,7 @@
 /** Quy tắc tính số liệu dùng ở trang chủ, trang Tai nạn - Sự cố và trang Kế hoạch. */
 
+import { storedNumber } from "./number";
+
 export interface IncidentRow {
   id: string;
   loai: string | null;
@@ -42,14 +44,6 @@ export function parseDate(v: unknown): Date | null {
   return isNaN(d.getTime()) ? null : d;
 }
 
-/** Số giờ người dùng gõ: "56842,5", "56842.5", "56.842,5" đều đọc được. Không phải số thì null. */
-export function parseHours(v: unknown): number | null {
-  let s = String(v ?? "").replace(/\s/g, "");
-  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replaceAll(".", "");
-  s = s.replace(",", ".");
-  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : null;
-}
-
 /** Tháng đánh số liên tục (năm × 12 + tháng, tháng 1 = 0) để cộng trừ và so sánh. */
 export const monthIndexOf = (d: Date) => d.getFullYear() * 12 + d.getMonth();
 export const monthLabel = (i: number) => `Tháng ${(i % 12) + 1}/${Math.floor(i / 12)}`;
@@ -78,7 +72,7 @@ export function hoursByMonth<T extends HoursRow>(rows: T[]): Map<number, T> {
 
 export function totalHours(rows: HoursRow[], start: number, end: number): number {
   let total = 0;
-  for (const [i, r] of hoursByMonth(rows)) if (i >= start && i <= end) total += parseHours(r.gio_cong) ?? 0;
+  for (const [i, r] of hoursByMonth(rows)) if (i >= start && i <= end) total += storedNumber(r.gio_cong) ?? 0;
   return total;
 }
 

@@ -2,7 +2,8 @@
 
 import { useCallback, useState } from "react";
 import { formatDateTime } from "@/lib/format";
-import { hoursAnchor, hoursByMonth, monthIndexOf, monthLabel, parseHours } from "@/lib/kpi";
+import { hoursAnchor, hoursByMonth, monthIndexOf, monthLabel } from "@/lib/kpi";
+import { storedNumber, toInput, typedNumber, vn } from "@/lib/number";
 import { errorMessage, ROW_GONE, supabase } from "@/lib/supabase";
 import { ErrorBox, Field, Modal } from "../Modal";
 import { formatMoment, HOURS_TABLE, type HoursRecord, type Incident } from "./incident";
@@ -16,8 +17,6 @@ interface HoursSectionProps {
   onSaved: (row: HoursRecord, label: string) => void;
 }
 
-const vn = (n: number) => n.toLocaleString("vi-VN");
-
 export function HoursSection({ incidents, hours, author, editable, onSaved }: HoursSectionProps) {
   const [editing, setEditing] = useState<number | null>(null);
   const close = useCallback(() => setEditing(null), []);
@@ -26,7 +25,7 @@ export function HoursSection({ incidents, hours, author, editable, onSaved }: Ho
   const current = monthIndexOf(new Date());
   const byMonth = hoursByMonth(hours);
   const months = anchor ? Array.from({ length: Math.max(0, current - anchor.start + 1) }, (_, k) => current - k) : [];
-  const valueOf = (i: number) => parseHours(byMonth.get(i)?.gio_cong);
+  const valueOf = (i: number) => storedNumber(byMonth.get(i)?.gio_cong);
   const sum = (list: number[]) => list.reduce((t, i) => t + (valueOf(i) ?? 0), 0);
   const years = [...new Set(months.map((i) => Math.floor(i / 12)))];
   const count = (loai: Incident["loai"]) => incidents.filter((r) => r.loai === loai).length;
@@ -104,10 +103,10 @@ interface HoursModalProps {
 }
 
 function HoursModal({ month, row, author, onClose, onSaved }: HoursModalProps) {
-  const [value, setValue] = useState(() => String(row?.gio_cong ?? "").replace(".", ","));
+  const [value, setValue] = useState(() => toInput(storedNumber(row?.gio_cong)));
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const parsed = parseHours(value);
+  const parsed = typedNumber(value);
 
   const save = async () => {
     if (parsed === null) return setError("Vui lòng nhập số giờ, ví dụ 56842 hoặc 56842,5.");
