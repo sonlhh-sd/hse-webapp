@@ -5,18 +5,21 @@ import { useEffect, type FormEvent, type ReactNode } from "react";
 interface ModalProps {
   title: ReactNode;
   width?: number;
+  /** Biểu mẫu dài: chỉ đóng bằng nút, tránh lỡ bấm ra ngoài hoặc Esc mà mất nội dung */
+  keepOpen?: boolean;
   onClose: () => void;
   onSubmit: () => void;
   footer: ReactNode;
   children: ReactNode;
 }
 
-export function Modal({ title, width = 440, onClose, onSubmit, footer, children }: ModalProps) {
+export function Modal({ title, width = 440, keepOpen = false, onClose, onSubmit, footer, children }: ModalProps) {
   useEffect(() => {
+    if (keepOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [keepOpen, onClose]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -24,7 +27,7 @@ export function Modal({ title, width = 440, onClose, onSubmit, footer, children 
   };
 
   return (
-    <div className="modal-bg open" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="modal-bg open" onMouseDown={(e) => !keepOpen && e.target === e.currentTarget && onClose()}>
       <form className="modal" role="dialog" aria-modal="true" style={{ maxWidth: width }} onSubmit={submit} noValidate>
         <div className="modal-h">
           <h3>{title}</h3>

@@ -441,7 +441,7 @@
         '<div class="q">' + ic("alert", 14) + ' Quý ' + qlabel(r.nam, r.quy) +
           (_canEdit ? '<a href="#" class="ed" data-open="' + r.id + '" title="Sửa">' + ic("pen", 13) + '</a>' : '') + '</div>' +
         incs + (r.ghiChu ? '<div class="gc">' + esc(r.ghiChu) + '</div>' : '') +
-        (r.tnldIds.length ? '<a class="lk" href="tai-nan-su-co.html">' + ic("link", 12) + ' Xem ở Tai nạn - Sự cố</a>' : '') +
+        (r.tnldIds.length ? '<a class="lk" href="/tai-nan-su-co">' + ic("link", 12) + ' Xem ở Tai nạn - Sự cố</a>' : '') +
       '</div>';
     });
     return h;
@@ -576,7 +576,7 @@
       });
       if (!list.length) {
         h += '<div class="ttxs-empty">Không có vụ TNLĐ nào được ghi nhận trong quý ' + qlabel(f.nam, f.quy) + ' ở module Tai nạn - Sự cố. ' +
-             'Có thể <a href="tai-nan-su-co.html" target="_blank">ghi nhận vụ việc</a> trước, hoặc ghi chú lý do bên dưới.</div>';
+             'Có thể <a href="/tai-nan-su-co" target="_blank">ghi nhận vụ việc</a> trước, hoặc ghi chú lý do bên dưới.</div>';
       } else {
         h += '<div class="ttxs-units one">' + list.map(function (x) {
           var on = f.tnldIds.indexOf(String(x.id)) >= 0;

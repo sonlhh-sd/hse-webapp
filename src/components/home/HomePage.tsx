@@ -104,8 +104,8 @@ export function HomePage() {
             </div>
           </div>
           <div className="hero-kpis">
-            <KpiTile href="/tai-nan-su-co.html" icon={Clock} label="Giờ công lao động an toàn" kpi={kpis.hours} />
-            <KpiTile href="/tai-nan-su-co.html" icon={TriangleAlert} label="Tai nạn · Sự cố trong năm" kpi={kpis.incidents} />
+            <KpiTile href="/tai-nan-su-co" icon={Clock} label="Giờ công lao động an toàn" kpi={kpis.hours} />
+            <KpiTile href="/tai-nan-su-co" icon={TriangleAlert} label="Tai nạn · Sự cố trong năm" kpi={kpis.incidents} />
             <KpiTile href="/ke-hoach.html" icon={CalendarDays} label="Kế hoạch đang thực hiện" kpi={kpis.plan} />
           </div>
         </section>

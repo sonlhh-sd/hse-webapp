@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/index.html", destination: "/", permanent: false },
       { source: "/kham-suc-khoe.html", destination: "/kham-suc-khoe", permanent: false },
+      { source: "/tai-nan-su-co.html", destination: "/tai-nan-su-co", permanent: false },
     ];
   },
 };

@@ -1,4 +1,4 @@
-/** Quy tắc tính số liệu trang chủ — giống tai-nan-su-co.html và ke-hoach.html. */
+/** Quy tắc tính số liệu dùng ở trang chủ, trang Tai nạn - Sự cố; kế hoạch giống ke-hoach.html. */
 
 export interface IncidentRow {
   id: string;
@@ -46,34 +46,57 @@ export function parseDate(v: unknown): Date | null {
   return isNaN(d.getTime()) ? null : d;
 }
 
-/** Mốc = tháng sau tháng có tai nạn lao động gần nhất; cộng giờ công từ mốc đến tháng này. */
-export function safeHours(incidents: IncidentRow[], hours: HoursRow[], today: Date): Kpi {
-  const latest = incidents
-    .filter((r) => r.loai === "tai_nan_lao_dong" && r.thoiGian)
-    .map((r) => String(r.thoiGian))
-    .sort()
-    .at(-1);
-  const year = Number(latest?.slice(0, 4));
-  const month = Number(latest?.slice(5, 7));
-  if (!year || !month) {
+/** Số giờ người dùng gõ: "56842,5", "56842.5", "56.842,5" đều đọc được. Không phải số thì null. */
+export function parseHours(v: unknown): number | null {
+  let s = String(v ?? "").replace(/\s/g, "");
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replaceAll(".", "");
+  s = s.replace(",", ".");
+  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : null;
+}
+
+/** Tháng đánh số liên tục (năm × 12 + tháng, tháng 1 = 0) để cộng trừ và so sánh. */
+export const monthIndexOf = (d: Date) => d.getFullYear() * 12 + d.getMonth();
+export const monthLabel = (i: number) => `Tháng ${(i % 12) + 1}/${Math.floor(i / 12)}`;
+
+type AccidentLike = Pick<IncidentRow, "loai" | "thoiGian">;
+
+/** Mốc tính giờ an toàn = tháng SAU tháng có tai nạn lao động gần nhất. Sự cố kỹ thuật không đổi mốc. */
+export function hoursAnchor<T extends AccidentLike>(incidents: T[]): { start: number; accident: T } | null {
+  const accident = incidents
+    .filter((r) => r.loai === "tai_nan_lao_dong" && /^\d{4}-\d{2}/.test(r.thoiGian ?? ""))
+    .sort((a, b) => String(b.thoiGian).localeCompare(String(a.thoiGian)))[0];
+  if (!accident) return null;
+  const [year, month] = String(accident.thoiGian).split("-").map(Number);
+  return { start: year * 12 + month, accident };
+}
+
+/** Bản ghi giờ công theo tháng; trùng tháng thì lấy bản đầu tiên. */
+export function hoursByMonth<T extends HoursRow>(rows: T[]): Map<number, T> {
+  const map = new Map<number, T>();
+  for (const r of rows) {
+    const i = Number(r.nam) * 12 + Number(r.thang) - 1;
+    if (!map.has(i)) map.set(i, r);
+  }
+  return map;
+}
+
+export function totalHours(rows: HoursRow[], start: number, end: number): number {
+  let total = 0;
+  for (const [i, r] of hoursByMonth(rows)) if (i >= start && i <= end) total += parseHours(r.gio_cong) ?? 0;
+  return total;
+}
+
+export function safeHours(incidents: AccidentLike[], hours: HoursRow[], today: Date): Kpi {
+  const anchor = hoursAnchor(incidents);
+  if (!anchor) {
     return {
       value: "0", unit: "giờ", tone: "amber",
       sub: "Chưa ghi nhận tai nạn lao động — chưa xác định mốc tính giờ công an toàn.",
     };
   }
-  const from = year * 12 + month; // tháng 1 = 0 → đã là tháng kế tiếp
-  const to = today.getFullYear() * 12 + today.getMonth();
-  const seen = new Set<number>();
-  let total = 0;
-  for (const h of hours) {
-    const i = Number(h.nam) * 12 + Number(h.thang) - 1;
-    if (i < from || i > to || seen.has(i)) continue;
-    seen.add(i);
-    total += parseFloat(String(h.gio_cong)) || 0;
-  }
   return {
-    value: total.toLocaleString("vi-VN"), unit: "giờ", tone: "green",
-    sub: `Tính từ Tháng ${(from % 12) + 1}/${Math.floor(from / 12)}`,
+    value: totalHours(hours, anchor.start, monthIndexOf(today)).toLocaleString("vi-VN"),
+    unit: "giờ", tone: "green", sub: `Tính từ ${monthLabel(anchor.start)}`,
   };
 }
 
