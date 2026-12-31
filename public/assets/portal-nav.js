@@ -102,7 +102,7 @@
   function pnLoginHref(){
     var f = location.pathname.split("/").pop() || "";
     if(!/^[A-Za-z0-9._-]+\.html$/.test(f)) f = "";
-    return "index.html?login=1" + (f ? "&next=" + encodeURIComponent(f) : "");
+    return "/?login=1" + (f ? "&next=" + encodeURIComponent(f) : "");
   }
   function pnLoginBtn(){
     return '<a class="pn-login" href="'+pnLoginHref()+'" title="Đăng nhập để thao tác và nhập liệu">'+
@@ -116,7 +116,7 @@
     if(!right) return;
     var u = pnUser();
     var gear = (u && u.role==="admin")
-      ? '<a href="index.html#quan-tri-he-thong" class="pn-gear" title="Quản trị hệ thống" aria-label="Quản trị hệ thống">'+svg("settings",18)+'</a>'
+      ? '<a href="portal.html#quan-tri-he-thong" class="pn-gear" title="Quản trị hệ thống" aria-label="Quản trị hệ thống">'+svg("settings",18)+'</a>'
       : '';
     var box;
     if(u){
@@ -167,10 +167,10 @@
     // CHỈ kiểm tra trong thanh tiêu đề (bar), KHÔNG quét cả trang: sidebar ẩn của
     // vài trang có mục "Tổng quan" → tong-quan.html khiến guard hiểu nhầm là trang
     // đã có nút về trang chủ → bỏ chèn nút. Đây là lý do 6 trang thiếu nút.
-    var hasBack = bar && bar.querySelector('a[href="index.html"], a[href="tong-quan.html"], .portal-back');
+    var hasBack = bar && bar.querySelector('a[href="/"], a[href="tong-quan.html"], .portal-back');
     if(bar && !hasBack){
       var a = document.createElement("a");
-      a.href = "index.html";
+      a.href = "/";
       a.className = "portal-back";
       a.innerHTML = svg("arrow-left",16) + '<span>Trang chủ</span>';
       // Gom nút Trang chủ CHUNG NHÓM với khối tiêu đề/tên đơn vị bên trái,
@@ -191,7 +191,7 @@
     /* 1b) Logo Vietsovpetro ở đầu thanh tiêu đề (bấm để về trang chủ) */
     if(bar && !bar.querySelector(".pn-logo")){
       var lg = document.createElement("a");
-      lg.href = "index.html";
+      lg.href = "/";
       lg.className = "pn-logo";
       lg.title = "Trang chủ";
       lg.innerHTML = '<img src="assets/vsp-logo-mark.png" alt="Vietsovpetro">';
@@ -231,7 +231,7 @@
       var u2 = pnUser();
       if(hu && u2 && u2.role==="admin" && !document.querySelector(".pn-gear")){
         var g = document.createElement("a");
-        g.href = "index.html#quan-tri-he-thong";
+        g.href = "portal.html#quan-tri-he-thong";
         g.className = "pn-gear";
         g.title = "Quản trị hệ thống";
         g.setAttribute("aria-label","Quản trị hệ thống");

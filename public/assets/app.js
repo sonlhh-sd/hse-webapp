@@ -113,7 +113,7 @@
     function msg(t, ok){ if(!erEl) return; erEl.textContent=t; erEl.style.color=ok?"#0B7A3E":""; erEl.style.display="block"; }
     if(!un){ msg("Nhập email/username của bạn vào ô trên rồi bấm 'Quên mật khẩu?'."); if(uEl) uEl.focus(); return; }
     _sbReady().then(function(sb){
-      return sb.auth.resetPasswordForEmail(emailOf(un), { redirectTo: location.origin + location.pathname });
+      return sb.auth.resetPasswordForEmail(emailOf(un), { redirectTo: location.origin + "/" });
     }).then(function(r){
       if(r && r.error){ msg("Không gửi được email: " + r.error.message); return; }
       msg("✅ Đã gửi email đặt lại mật khẩu tới " + emailOf(un) + ". Vui lòng kiểm tra hộp thư.", true);
@@ -217,13 +217,13 @@
   function menuBySlug(s){ for(var i=0;i<MENU.length;i++) if(MENU[i].slug===s) return MENU[i]; return null; }
 
   /* -------- ĐIỀU HƯỚNG --------
-     Trang nhẹ (shell) render qua index.html#slug; trang nghiệp vụ lớn mở file .html riêng */
+     Trang nhẹ (shell) render qua portal.html#slug; trang nghiệp vụ lớn mở file .html riêng */
   var STANDALONE_PAGES = {
     "tai-nan-su-co":1, "kiem-tra-cac-cap":1, "moi-truong":1,
     "ke-hoach":1, "cap-phat-bhld":1, "kham-suc-khoe":1, "bao-chay-tu-dong":1
   };
   function pageHref(slug){
-    return STANDALONE_PAGES[slug] ? (slug + ".html") : ("index.html#" + slug);
+    return STANDALONE_PAGES[slug] ? (slug + ".html") : ("portal.html#" + slug);
   }
 
   /* -------- ICON LUCIDE (inline SVG, chạy offline, không cần CDN) -------- */
@@ -621,14 +621,14 @@
     var leftHtml;
     if(activeSlug==="tong-quan"){
       leftHtml=
-        '<a href="index.html" class="tb-brand">'+
+        '<a href="/" class="tb-brand">'+
           '<span class="tb-logo"><img src="'+LOGO_PATH+'" alt="Vietsovpetro"></span>'+
           '<span class="tb-brand-t"><b>'+esc(APP_NAME)+'</b><i>'+esc(ORG_SHORT)+'</i></span>'+
         '</a>';
     } else {
       leftHtml=
-        '<a href="index.html" class="tb-logo" title="Trang chủ"><img src="'+LOGO_PATH+'" alt="Vietsovpetro"></a>'+
-        '<a href="index.html" class="tb-back">'+lic("arrow-left",16)+'<span>Trang chủ</span></a>'+
+        '<a href="/" class="tb-logo" title="Trang chủ"><img src="'+LOGO_PATH+'" alt="Vietsovpetro"></a>'+
+        '<a href="/" class="tb-back">'+lic("arrow-left",16)+'<span>Trang chủ</span></a>'+
         '<span class="tb-sep"></span>'+
         '<div class="tb-org" style="display:flex;flex-direction:column;justify-content:center;line-height:1.3;">'+
           '<div style="font-size:11px;opacity:.75;">'+esc(ORG_PARENT)+'</div>'+
@@ -636,7 +636,7 @@
         '</div>';
     }
     var gearHtml = isAdmin(u)
-      ? '<a href="index.html#quan-tri-he-thong" class="tb-gear'+(activeSlug==="quan-tri-he-thong"?" on":"")+'" title="Quản trị hệ thống" aria-label="Quản trị hệ thống">'+
+      ? '<a href="portal.html#quan-tri-he-thong" class="tb-gear'+(activeSlug==="quan-tri-he-thong"?" on":"")+'" title="Quản trị hệ thống" aria-label="Quản trị hệ thống">'+
           lic("settings",19)+
           (pendingCount>0?'<span class="tb-gear-badge">'+pendingCount+'</span>':'')+
         '</a>'

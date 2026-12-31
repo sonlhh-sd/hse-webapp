@@ -61,8 +61,8 @@
       if(STANDALONE[slug]){ location.href = slug + ".html"; return; }
       // Slug lạ hoặc đã bỏ (vd bao-cao) → về trang chủ
       if(!SHELL[slug]) slug = "tong-quan";
-      if(slug === "tong-quan") HSE.renderDashboard();
-      else HSE.renderPage(slug);
+      if(slug === "tong-quan"){ location.replace("/" + location.search); return; }
+      HSE.renderPage(slug);
       window.scrollTo(0, 0);
     }
 

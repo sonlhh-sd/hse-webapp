@@ -338,7 +338,7 @@
            '<a href="#" data-open="' + qid(lf.nam, lf.quy) + '">Cập nhật ngay</a></div>';
     }
     if (_canEdit && !catalogNames().length) {
-      h += '<div class="ttxs-note">' + ic("alert", 15) + ' Chưa có đơn vị nào được bật cho trang này. Vào <a href="index.html#quan-tri-he-thong">Quản trị hệ thống → Danh mục đơn vị</a> và tick cột <b>Tập thể xuất sắc</b> cho các đơn vị cần xét.</div>';
+      h += '<div class="ttxs-note">' + ic("alert", 15) + ' Chưa có đơn vị nào được bật cho trang này. Vào <a href="portal.html#quan-tri-he-thong">Quản trị hệ thống → Danh mục đơn vị</a> và tick cột <b>Tập thể xuất sắc</b> cho các đơn vị cần xét.</div>';
     }
 
     // Thống kê: chỉ giữ "Đơn vị đạt nhiều lần nhất" (theo giai đoạn đang lọc; hoà thì liệt kê đủ)
@@ -555,7 +555,7 @@
       var full = sel.length >= MAX_DON_VI;
       h += '<div class="field"><label>Đơn vị được công nhận <span class="ttxs-cnt' + (full ? " full" : "") + '">Đã chọn ' + sel.length + '/' + MAX_DON_VI + '</span></label>';
       if (!names.length) {
-        h += '<div class="ttxs-empty">Chưa có đơn vị nào được bật cho trang này. Vào <a href="index.html#quan-tri-he-thong">Quản trị hệ thống → Danh mục đơn vị</a> để tick cột <b>Tập thể xuất sắc</b>.</div>';
+        h += '<div class="ttxs-empty">Chưa có đơn vị nào được bật cho trang này. Vào <a href="portal.html#quan-tri-he-thong">Quản trị hệ thống → Danh mục đơn vị</a> để tick cột <b>Tập thể xuất sắc</b>.</div>';
       } else {
         h += '<div class="ttxs-units">' + names.map(function (n, i) {
           var on = sel.indexOf(keys[i]) >= 0, dis = !on && full;

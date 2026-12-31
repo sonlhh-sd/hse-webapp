@@ -1,0 +1,14 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  async redirects() {
+    // Giữ các liên kết cũ. Trình duyệt tự mang theo phần #slug qua redirect,
+    // trang chủ sẽ đưa tiếp sang đúng trang (xem HomePage).
+    return [
+      { source: "/index.html", destination: "/", permanent: false },
+      { source: "/kham-suc-khoe.html", destination: "/kham-suc-khoe", permanent: false },
+    ];
+  },
+};
+
+export default nextConfig;
