@@ -38,7 +38,7 @@ export const MENU: MenuItem[] = [
   { slug: "nhap-svodka", title: "Nhập thông tin an toàn trên Svodka", icon: Database, group: "ung-dung", href: "/nhap-svodka" },
 ];
 
-export const ADMIN_HREF = "/portal.html#quan-tri-he-thong";
+export const ADMIN_HREF = "/quan-tri-he-thong";
 
 /** Đích của liên kết cũ dạng "/#slug" (dấu trang đã lưu). */
 export function hrefOfSlug(slug: string): string | null {

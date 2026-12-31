@@ -1,0 +1,26 @@
+.notice{position:sticky;top:calc(var(--header-h) + 8px);z-index:10}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--border);margin-bottom:16px}
+.tabs button{border:none;background:none;padding:10px 16px;font-size:14px;font-weight:600;color:var(--text-muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--brand);border-bottom-color:var(--brand)}
+.warning{background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
+.bad{color:var(--bad)}
+.good{color:var(--ok)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:14px;align-items:start}
+.pages fieldset{border:1px solid var(--border);border-radius:9px;padding:11px 14px 3px;margin:0;min-width:0}
+.pages legend{padding:0 6px;font-size:13px;font-weight:600}
+.units{margin:-2px 0 11px 6px;padding:8px 12px 1px;border-left:3px solid var(--vsp-blue-100);background:var(--vsp-blue-50);border-radius:0 8px 8px 0}
+.units>span{display:block;font-size:12.5px;margin-bottom:7px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px}
+.cards section{display:flex;flex-direction:column;gap:9px;padding:15px 17px;font-size:13px}
+.cards h3{margin:0;font-size:15px;color:var(--primary)}
+.cards p{margin:0}
+.cards ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.cards li{display:inline-flex;align-items:center;gap:4px;background:var(--vsp-blue-100);color:var(--brand);border-radius:16px;padding:3px 5px 3px 12px;font-weight:600}
+.cards li button{line-height:0;border:none;background:none;color:inherit;padding:6px;border-radius:50%}
+.cards li button:hover{background:#fff}
+.cards select{margin-top:auto;width:100%}
+.unitTable th{white-space:normal;font-size:11.5px}
+.unitTable td:not(:first-child):not(:last-child),.unitTable th:not(:first-child){text-align:center}
+.stopped{opacity:.6}
+@media(max-width:768px){.unitTable td:not(:first-child):not(:last-child){text-align:left}.grid{grid-template-columns:1fr}}
