@@ -15,11 +15,8 @@ export interface MenuItem {
 }
 
 /**
- * Danh mục trang. `href` cho biết trang đang chạy ở đâu:
- *   /slug             đã viết lại bằng React
- *   /slug.html        trang cũ đứng riêng trong public/
- *   /portal.html#slug trang cũ nằm trong khung portal
- * Chuyển xong trang nào thì đổi href của trang đó.
+ * Danh mục trang. Riêng Cấp phát BHLĐ còn là trang cũ trong public/,
+ * viết lại xong thì đổi href của trang đó.
  */
 export const MENU: MenuItem[] = [
   { slug: "ke-hoach", title: "Kế hoạch", icon: CalendarDays, group: "theo-doi", href: "/ke-hoach" },

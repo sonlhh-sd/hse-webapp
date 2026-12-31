@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     // trang chủ sẽ đưa tiếp sang đúng trang (xem HomePage).
     return [
       { source: "/index.html", destination: "/", permanent: false },
+      { source: "/portal.html", destination: "/", permanent: false },
       { source: "/kham-suc-khoe.html", destination: "/kham-suc-khoe", permanent: false },
       { source: "/moi-truong.html", destination: "/xu-ly-chat-thai", permanent: false },
       { source: "/moi-truong", destination: "/xu-ly-chat-thai", permanent: false },
