@@ -26,7 +26,7 @@ export const MENU: MenuItem[] = [
   { slug: "tai-nan-su-co", title: "Tai nạn - Sự cố", icon: TriangleAlert, group: "theo-doi", href: "/tai-nan-su-co", loginRequired: true },
   { slug: "sop", title: "SOP", icon: FileText, group: "theo-doi", href: "/sop", adminEditOnly: true },
   { slug: "kiem-tra-cac-cap", title: "Kiểm tra các cấp", icon: ListChecks, group: "theo-doi", href: "/kiem-tra-cac-cap.html" },
-  { slug: "quan-ly-thiet-bi", title: "Quản lý thiết bị", icon: Wrench, group: "theo-doi", href: "/portal.html#quan-ly-thiet-bi" },
+  { slug: "quan-ly-thiet-bi", title: "Quản lý thiết bị", icon: Wrench, group: "theo-doi", href: "/quan-ly-thiet-bi" },
   { slug: "kham-suc-khoe", title: "Khám sức khoẻ nghề nghiệp", icon: Stethoscope, group: "theo-doi", href: "/kham-suc-khoe" },
   { slug: "moi-truong", title: "Xử lý chất thải", icon: Recycle, group: "theo-doi", href: "/xu-ly-chat-thai" },
   { slug: "quan-ly-nha-thau", title: "Quản lý nhà thầu", icon: HardHat, group: "theo-doi", href: "/quan-ly-nha-thau" },
